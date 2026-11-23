@@ -10,9 +10,10 @@ export class Element {
     this.id = id
     this.selector = selector
   }
-  /** Escape hatch for a renderer DOM callback serialized across the Inspector boundary. */
+  /** Run the serialized callback in the renderer with this element's DOM node. */
   inspect<Result>(fn: (node: any) => Result): Promise<Awaited<Result>>
-  inspect<Result = unknown>(expression: string): Promise<Result>
+  /** Pass the source of a function that accepts the DOM node, e.g. `'node => node.innerText'`. */
+  inspect<Result = unknown>(functionSource: string): Promise<Result>
   inspect<Result>(fn: string | ((node: any) => Result)): Promise<Awaited<Result>> {
     return this.miniProgram.renderer<Awaited<Result>>(`(() => {
       const node = window.__alipayAutomatorElements?.nodes.get(${this.id})

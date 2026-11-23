@@ -131,6 +131,13 @@ Inspector 具有在 IDE 中执行代码的权限。本库启动时只绑定回�
 | `element`     | `text()`、`value()`、`attribute(name)`、`bounds()`、`waitForStable(options)`                              |
 | `element`     | `tap(options)`、`input(text)` 追加输入、`fill(text)` 全选后替换                                           |
 
+`element.inspect()` 在模拟器渲染层调用回调，并把当前元素的 DOM 节点作为唯一参数传入。回调会序列化到渲染层执行，只能使用在那里可访问的变量。字符串形式须提供完整的函数源码，单写 `'node.innerText'` 会导致调用失败。
+
+```js
+await element.inspect((node) => node.innerText)
+await element.inspect('node => node.innerText')
+```
+
 `evaluate` 的函数和参数必须能以源码/JSON 传入独立的小程序逻辑环境，不能捕获 Node.js 侧闭包变量：
 
 ```js
